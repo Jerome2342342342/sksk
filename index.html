@@ -11,6 +11,7 @@
             padding: 0;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
+
         body {
             background: linear-gradient(135deg, #f0f4f8 0%, #e2eaf6 100%);
             min-height: 100vh;
@@ -18,6 +19,7 @@
             max-width: 1000px;
             margin: 0 auto;
         }
+
         .container {
             background: #ffffff;
             border-radius: 20px;
@@ -26,6 +28,7 @@
             position: relative;
             overflow: hidden;
         }
+
         h1 {
             text-align: center;
             margin-bottom: 32px;
@@ -33,6 +36,7 @@
             font-size: 36px;
             letter-spacing: 1px;
         }
+
         .settings-icon {
             position: absolute;
             top: 24px;
@@ -48,50 +52,133 @@
             transition: 0.2s;
             color: #475569;
             font-size: 20px;
+            z-index: 20;
         }
+
         .settings-icon:hover {
             background: #e2e8f0;
             transform: scale(1.05);
         }
-        .settings-panel {
-            position: absolute;
-            top: 70px;
-            right: 24px;
-            width: 260px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+        .settings-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.48);
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 20px;
-            z-index: 10;
-            display: none;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
         }
-        .settings-panel.show {
-            display: block;
+
+        .settings-modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
         }
+
+        .settings-panel {
+            width: 340px;
+            max-width: 100%;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.25);
+            padding: 24px;
+            transform: scale(0.92) translateY(8px);
+            transition: transform 0.25s ease;
+        }
+
+        .settings-modal-overlay.show .settings-panel {
+            transform: scale(1) translateY(0);
+        }
+
+        .settings-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .settings-panel::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
         .settings-title {
-            font-size: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .settings-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-close:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .settings-section-title {
+            font-size: 15px;
             font-weight: 600;
             color: #1e293b;
-            margin-bottom: 16px;
+            margin: 18px 0 10px;
         }
+
         .setting-row {
-            margin:12px 0;
-            display:flex;
-            align-items:center;
-            gap:6px;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
+        .setting-row label {
+            cursor: pointer;
+            line-height: 1.4;
+            color: #334155;
+        }
+
+        .setting-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         .duration-slider {
             width: 100%;
-            margin: 12px 0;
+            margin: 10px 0;
         }
+
         .duration-value {
             text-align: center;
             font-size: 18px;
             font-weight: bold;
             color: #2563eb;
-            margin-top: 8px;
+            margin-top: 6px;
         }
+
         button {
             padding: 14px 22px;
             border: none;
@@ -100,6 +187,7 @@
             cursor: pointer;
             transition: all 0.25s ease;
         }
+
         .btn-draw {
             background: linear-gradient(135deg, #16a34a, #15803d);
             color: white;
@@ -109,35 +197,43 @@
             font-weight: bold;
             letter-spacing: 1px;
         }
+
         .btn-draw:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
         }
+
         .btn-draw:active {
             transform: translateY(0);
         }
+
         .btn-draw:disabled {
             background: #94a3b8;
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
         }
+
         .btn-toggle-list {
             background: linear-gradient(135deg, #64748b, #475569);
             color: white;
         }
+
         .btn-toggle-list:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(100, 116, 139, 0.35);
         }
+
         .btn-clear-history {
             background: linear-gradient(135deg, #f97316, #ea580c);
             color: white;
         }
+
         .btn-clear-history:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
         }
+
         .checkbox-wrap {
             display: inline-flex;
             align-items: center;
@@ -152,18 +248,22 @@
             user-select: none;
             margin: 16px 0;
         }
+
         .checkbox-wrap:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
         }
+
         .checkbox-wrap input {
             width: 18px;
             height: 18px;
             cursor: pointer;
         }
+
         .hide {
             display: none !important;
         }
+
         .result-box {
             height: 180px;
             display: flex;
@@ -180,10 +280,12 @@
             overflow: hidden;
             background: #fafafa;
         }
+
         .result-box.rolling {
             background: linear-gradient(135deg, #eff6ff, #dbeafe);
             animation: shake 0.18s infinite alternate;
         }
+
         @keyframes shake {
             from {
                 transform: translateX(-2px) scale(1.01);
@@ -192,17 +294,20 @@
                 transform: translateX(2px) scale(1.01);
             }
         }
+
         .result-box.finish {
             background: linear-gradient(135deg, #dcfce7, #bbf7d0);
             border-color: #16a34a;
             color: #166534;
             animation: bouncePop 0.8s ease;
         }
+
         .result-box .placeholder-text {
             font-size: 32px;
             font-weight: 500;
             color: #64748b;
         }
+
         @keyframes bouncePop {
             0% {
                 transform: scale(1);
@@ -220,23 +325,28 @@
                 transform: scale(1);
             }
         }
+
         .student-list-wrap {
             margin-top: 30px;
             display: none;
         }
+
         .student-list-wrap.show {
             display: block;
         }
+
         .list-title {
             font-size: 20px;
             margin-bottom: 12px;
             color: #475569;
         }
+
         .student-list {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
         }
+
         .student-item {
             background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
             padding: 10px 16px;
@@ -247,10 +357,12 @@
             transition: 0.2s;
             cursor: default;
         }
+
         .student-item:hover {
             background: linear-gradient(135deg, #cbd5e1, #94a3b8);
             transform: translateY(-2px);
         }
+
         .btn-group {
             text-align: center;
             display: flex;
@@ -259,116 +371,198 @@
             flex-wrap: wrap;
             align-items: center;
         }
-        /* 答题计时器样式 */
-        .timer-wrap{
-            margin-top:20px;
-            text-align:center;
-        }
-        .timer-num{
-            font-size:60px;
-            font-weight:bold;
-            color:#2563eb;
-        }
-        .timer-num.warn{
-            color:#dc2626;
-        }
-        .timer-btn-group{
-            margin-top:10px;
-            display:flex;
-            gap:10px;
-            justify-content:center;
-            flex-wrap:wrap;
-        }
-        .timer-btn{
-            padding:10px 18px;
-            font-size:16px;
-        }
-        input:disabled{
-            cursor:not-allowed;
+
+        .timer-wrap {
+            margin-top: 20px;
+            text-align: center;
         }
 
-        /* =====自定义弹窗样式 淡入淡出动画===== */
-        .modal-overlay{
-            position:fixed;
-            inset:0;
-            background:rgba(0,0,0,0.45);
-            z-index:999;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            opacity:0;
-            pointer-events:none;
-            transition:opacity 0.25s ease;
+        .timer-num {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2563eb;
         }
-        .modal-overlay.show{
-            opacity:1;
-            pointer-events:auto;
+
+        .timer-num.warn {
+            color: #dc2626;
         }
-        .modal-box{
-            background:#fff;
-            min-width:300px;
-            max-width:90%;
-            border-radius:16px;
-            padding:24px;
-            box-shadow:0 10px 40px rgba(0,0,0,0.18);
-            transform:scale(0.92);
-            transition:transform 0.25s ease;
+
+        .timer-btn-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
-        .modal-overlay.show .modal-box{
-            transform:scale(1);
+
+        .timer-btn {
+            padding: 10px 18px;
+            font-size: 16px;
         }
-        .modal-text{
-            font-size:18px;
-            color:#1e293b;
-            text-align:center;
-            margin-bottom:20px;
-            line-height:1.6;
+
+        input:disabled {
+            cursor: not-allowed;
         }
-        .modal-btn-wrap{
-            text-align:center;
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
         }
-        .modal-confirm-btn{
-            padding:10px 28px;
-            background:#2563eb;
-            color:#fff;
-            border:none;
-            border-radius:10px;
-            font-size:17px;
-            cursor:pointer;
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
         }
-        .modal-confirm-btn:hover{
-            background:#1d4ed8;
+
+        .modal-box {
+            background: #fff;
+            min-width: 300px;
+            max-width: 90%;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.show .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-text {
+            font-size: 18px;
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-btn-wrap {
+            text-align: center;
+        }
+
+        .modal-confirm-btn {
+            padding: 10px 28px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .modal-confirm-btn:hover {
+            background: #1d4ed8;
+        }
+
+        #pwdOverlay {
+            z-index: 1000;
+        }
+
+        #modalOverlay {
+            z-index: 1001;
+        }
+
+        .pwd-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 17px;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        .pwd-input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .pwd-input:disabled {
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .pwd-btn-wrap {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .pwd-ok-btn {
+            padding: 10px 24px;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .pwd-ok-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .pwd-cancel-btn {
+            padding: 10px 24px;
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .settings-panel {
+                width: 100%;
+                max-height: calc(100vh - 32px);
+                padding: 20px;
+            }
+
+            .result-box {
+                height: 140px;
+                font-size: 52px;
+            }
+
+            .btn-draw {
+                font-size: 20px;
+                padding: 18px 40px;
+            }
         }
     </style>
 </head>
 <body>
 <div class="container">
     <h1>随机点名</h1>
-    <div class="settings-icon" id="settingsIcon" onclick="toggleSettings()">⚙</div>
-    <div class="settings-panel" id="settingsPanel">
-        <div class="settings-title">抽取时长设置</div>
-        <input type="range" class="duration-slider" id="durationSlider" min="0.5" max="10" step="0.5" value="0.5" oninput="updateDuration()">
-        <div class="duration-value" id="durationValue">0.5 秒</div>
-        <div class="settings-title" style="margin-top:16px">计时器时间设置</div>
-        <input type="range" class="duration-slider" id="timerSlider" min="10" max="600" step="5" value="30" oninput="updateTimerSetting()">
-        <div class="duration-value" id="timerValue">30 秒</div>
-        <div class="setting-row">
-            <input type="checkbox" id="autoStartTimerCheck" onchange="toggleAutoStartTimer()">
-            <label for="autoStartTimerCheck">抽取完成后启动计时</label>
-        </div>
-        <div class="setting-row">
-            <input type="checkbox" id="hideTimerCheck" onchange="toggleHideTimer()" checked>
-            <label for="hideTimerCheck">隐藏计时器</label>
-        </div>
-        <div class="setting-row">
-            <input type="checkbox" id="filterStudentCheck" disabled checked>
-            <label for="filterStudentCheck">过滤白抽人员</label>
-        </div>
-    </div>
+
+    <div class="settings-icon" id="settingsIcon" onclick="tryOpenSettings()">⚙</div>
+
     <div class="result-box" id="resultBox">
         <span class="placeholder-text">点击抽取开始点名</span>
     </div>
-    <!-- 答题计时器区域 -->
+
     <div class="timer-wrap" id="timerWrap">
         <div class="timer-num" id="timerDisplay">--</div>
         <div class="timer-btn-group">
@@ -376,22 +570,67 @@
             <button class="timer-btn" onclick="resetTimer()">重置计时</button>
         </div>
     </div>
+
     <div class="btn-group">
         <button class="btn-draw" id="drawBtn" onclick="startDraw()">抽取学生</button>
+
         <label class="checkbox-wrap">
             <input type="checkbox" id="noRepeatCheck" onchange="toggleNoRepeat()">
             不重复抽取
         </label>
+
         <button class="btn-clear-history hide" id="clearBtn" onclick="clearHistory()">清除抽取记录</button>
         <button class="btn-toggle-list" onclick="toggleStudentList()">显示名单</button>
     </div>
+
     <div class="student-list-wrap" id="studentListWrap">
         <div class="list-title">学生名单：</div>
         <div class="student-list" id="listBox"></div>
     </div>
 </div>
 
-<!-- 自定义弹窗DOM -->
+<div class="settings-modal-overlay" id="settingsOverlay">
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <div class="settings-title">设置</div>
+            <button class="settings-close" onclick="closeSettings()" aria-label="关闭设置">×</button>
+        </div>
+
+        <div class="settings-section-title">抽取时长</div>
+        <input type="range" class="duration-slider" id="durationSlider" min="0.5" max="10" step="0.5" value="0.5" oninput="updateDuration()">
+        <div class="duration-value" id="durationValue">0.5 秒</div>
+
+        <div class="settings-section-title">计时器时间</div>
+        <input type="range" class="duration-slider" id="timerSlider" min="10" max="600" step="5" value="30" oninput="updateTimerSetting()">
+        <div class="duration-value" id="timerValue">30 秒</div>
+
+        <div class="setting-row">
+            <input type="checkbox" id="autoStartTimerCheck" onchange="toggleAutoStartTimer()">
+            <label for="autoStartTimerCheck">抽取完成后启动计时</label>
+        </div>
+
+        <div class="setting-row">
+            <input type="checkbox" id="hideTimerCheck" onchange="toggleHideTimer()" checked>
+            <label for="hideTimerCheck">隐藏计时器</label>
+        </div>
+
+        <div class="setting-row">
+            <input type="checkbox" id="filterStudentCheck" checked onchange="toggleFilterStudent()">
+            <label for="filterStudentCheck">过滤白抽人员</label>
+        </div>
+
+        <div class="setting-row">
+            <input type="checkbox" id="hideClearBtnCheck" onchange="toggleHideClearBtn()">
+            <label for="hideClearBtnCheck">删除清除抽取记录</label>
+        </div>
+
+        <div class="setting-row">
+            <input type="checkbox" id="remoteDrawCheck" onchange="toggleRemoteDraw()">
+            <label for="remoteDrawCheck">翻页笔远程点名</label>
+        </div>
+    </div>
+</div>
+
 <div class="modal-overlay" id="modalOverlay">
     <div class="modal-box">
         <div class="modal-text" id="modalText"></div>
@@ -401,303 +640,575 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="pwdOverlay">
+    <div class="modal-box">
+        <div class="modal-text">请输入管理密码</div>
+        <input type="password" class="pwd-input" id="pwdInput" placeholder="请输入密码" autocomplete="off">
+        <div class="pwd-btn-wrap">
+            <button class="pwd-cancel-btn" onclick="closePwdModal()">取消</button>
+            <button class="pwd-ok-btn" id="pwdOkBtn" onclick="verifyPwd()">确定</button>
+        </div>
+    </div>
+</div>
+
 <script>
+    const ADMIN_PASSWORD_HASH = "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f";
+
+    const MAX_WRONG_COUNT = 5;
+    const LOCK_DURATION = 30 * 60 * 1000;
+    const PWD_STORAGE_KEY = "adminPwdLockState";
+
     const defaultStudents = [
-        "霍璟熠","周潇愉","夏晨峰","葛子妍","王伟祺","周子皓","张嘉嘉","陈文谦","胡奕","曹一翔",
-        "王晨旭","周昕怡","何旻轩","陈思睿","潘子豪","丁妙可","薛春阳","陈智妍","陈嘉昊","惠怀勋",
-        "陆妍姗","张雨函","王毅楠","刘梓萱","吴雨瑄","郭钰","王宇航","张志业","王哲皓","王翊鑫","施悦",
-        "刘子涵","刘子杰","秦嘉祎","沈雨杰","苏梦雅","韩朝光","刘新宇","彭子涵","赵文柱","许雨泽",
-        "朱涵月","唐帅","吴恩泽","周好","周佳琪","陈轩阳","刘龙翔","彭滢颖","陈志羽","周文博",
-        "甄家旺","姚翧","贾世远","田振利","曹海熙"
+        "霍璟熠", "周潇愉", "夏晨峰", "葛子妍", "王伟祺", "周子皓", "张嘉嘉", "陈文谦", "胡奕", "曹一翔",
+        "王晨旭", "周昕怡", "何旻轩", "陈思睿", "潘子豪", "丁妙可", "薛春阳", "陈智妍", "陈嘉昊", "惠怀勋",
+        "陆妍姗", "张雨函", "王毅楠", "刘梓萱", "吴雨瑄", "郭钰", "王宇航", "张志业", "王哲皓", "王翊鑫", "施悦",
+        "刘子涵", "刘子杰", "秦嘉祎", "沈雨杰", "苏梦雅", "韩朝光", "刘新宇", "彭子涵", "赵文柱", "许雨泽",
+        "朱涵月", "唐帅", "吴恩泽", "周好", "周佳琪", "陈轩阳", "刘龙翔", "彭滢颖", "陈志羽", "周文博",
+        "甄家旺", "姚翧", "贾世远", "田振利", "曹海熙"
     ];
-    const filterNameList = ["甄家旺", "周文博", "陈轩阳", "陈志羽", "许雨泽", "周好", "韩朝光", "刘龙翔", "王宇航","吴恩泽",
-        "刘子涵","刘子杰","秦嘉祎","惠怀勋","彭滢颖"];
+
+    const filterNameList = [
+        "甄家旺", "周文博", "陈轩阳", "陈志羽", "许雨泽", "周好", "韩朝光", "刘龙翔",
+        "王宇航", "吴恩泽", "刘子涵", "刘子杰", "秦嘉祎", "惠怀勋", "彭滢颖"
+    ];
+
     let studentList = [];
     let pickedSet = new Set();
     let isNoRepeat = false;
-    const isFilterStudent = true; //固定开启，不可修改
+    let isFilterStudent = true;
+    let hideClearBtn = false;
+    let remoteDrawEnabled = false;
+
     let rollingTimer = null;
     let autoStopTimer = null;
     let isRolling = false;
-    let autoStopDelay = 500; // 默认抽取时长：0.5秒
-    // 答题计时变量
+    let autoStopDelay = 500;
+
     let answerTotalSecond = 30;
     let answerLeftSecond = 0;
     let timerInterval = null;
     let timerRunning = false;
     let autoStartTimer = false;
-    let hideTimer = true; // 默认开启：隐藏计时器
+    let hideTimer = true;
 
-    // =========自定义弹窗封装 替代alert=========
-    function showModal(msg){
+    let wrongCount = 0;
+    let lockUntil = 0;
+    let lockCountdownTimer = null;
+
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    });
+
+    async function sha256Text(text) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(text);
+        const digest = await crypto.subtle.digest("SHA-256", data);
+
+        return Array.from(new Uint8Array(digest))
+            .map(byte => byte.toString(16).padStart(2, "0"))
+            .join("");
+    }
+
+    async function isPasswordCorrect(input) {
+        const normalizedInput = input.trim();
+        const inputHash = await sha256Text(normalizedInput);
+        return inputHash === ADMIN_PASSWORD_HASH;
+    }
+
+    function showModal(msg) {
         document.getElementById('modalText').innerText = msg;
         document.getElementById('modalOverlay').classList.add('show');
     }
-    function closeModal(){
+
+    function closeModal() {
         document.getElementById('modalOverlay').classList.remove('show');
     }
 
-    // 更新抽取按钮可用状态：不重复抽取模式，全部抽完则灰显按钮
-    function updateDrawBtnState(){
-        const drawBtn = document.getElementById('drawBtn');
-        if(isNoRepeat){
-            const available = studentList.filter(name => !pickedSet.has(name));
-            if(available.length === 0){
-                drawBtn.disabled = true;
-            }else{
-                drawBtn.disabled = false;
+    function loadPwdLockState() {
+        try {
+            const raw = localStorage.getItem(PWD_STORAGE_KEY);
+            if (!raw) return;
+
+            const data = JSON.parse(raw);
+            wrongCount = Number(data.wrongCount) || 0;
+            lockUntil = Number(data.lockUntil) || 0;
+        } catch (e) {
+            wrongCount = 0;
+            lockUntil = 0;
+        }
+    }
+
+    function savePwdLockState() {
+        try {
+            localStorage.setItem(PWD_STORAGE_KEY, JSON.stringify({
+                wrongCount,
+                lockUntil
+            }));
+        } catch (e) {
+            console.warn("密码锁定状态保存失败", e);
+        }
+    }
+
+    function clearPwdLockState() {
+        wrongCount = 0;
+        lockUntil = 0;
+        savePwdLockState();
+    }
+
+    function formatRemainTime(ms) {
+        const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function isPwdLocked() {
+        return Date.now() < lockUntil;
+    }
+
+    function updatePwdLockUI() {
+        const pwdInput = document.getElementById("pwdInput");
+        const pwdOkBtn = document.getElementById("pwdOkBtn");
+
+        if (isPwdLocked()) {
+            pwdInput.disabled = true;
+            pwdOkBtn.style.display = "none";
+            pwdInput.placeholder = "密码已锁定，剩余 " + formatRemainTime(lockUntil - Date.now());
+        } else {
+            pwdInput.disabled = false;
+            pwdOkBtn.style.display = "";
+            pwdInput.placeholder = "请输入密码";
+        }
+    }
+
+    function startLockCountdown() {
+        clearInterval(lockCountdownTimer);
+
+        lockCountdownTimer = setInterval(() => {
+            if (isPwdLocked()) {
+                updatePwdLockUI();
+            } else {
+                clearInterval(lockCountdownTimer);
+                lockCountdownTimer = null;
+                clearPwdLockState();
+                updatePwdLockUI();
+                document.getElementById("pwdInput").focus();
             }
-        }else{
+        }, 1000);
+    }
+
+    function tryOpenSettings() {
+        if (lockUntil && Date.now() >= lockUntil) {
+            clearPwdLockState();
+        }
+
+        const pwdInput = document.getElementById('pwdInput');
+        pwdInput.value = '';
+        document.getElementById('pwdOverlay').classList.add('show');
+        updatePwdLockUI();
+
+        if (isPwdLocked()) {
+            startLockCountdown();
+        } else {
+            setTimeout(() => pwdInput.focus(), 260);
+        }
+    }
+
+    function closePwdModal() {
+        document.getElementById('pwdOverlay').classList.remove('show');
+        clearInterval(lockCountdownTimer);
+        lockCountdownTimer = null;
+    }
+
+    function openSettings() {
+        document.getElementById('settingsOverlay').classList.add('show');
+    }
+
+    function closeSettings() {
+        document.getElementById('settingsOverlay').classList.remove('show');
+    }
+
+    async function verifyPwd() {
+        if (isPwdLocked()) {
+            updatePwdLockUI();
+            return;
+        }
+
+        const input = document.getElementById('pwdInput').value;
+        const correct = await isPasswordCorrect(input);
+
+        if (correct) {
+            clearPwdLockState();
+            closePwdModal();
+            openSettings();
+            return;
+        }
+
+        wrongCount += 1;
+
+        if (wrongCount >= MAX_WRONG_COUNT) {
+            lockUntil = Date.now() + LOCK_DURATION;
+            savePwdLockState();
+            updatePwdLockUI();
+            startLockCountdown();
+            showModal("连续输错 5 次，密码已锁定 30 分钟");
+        } else {
+            savePwdLockState();
+            updatePwdLockUI();
+            showModal("管理密码错误");
+            document.getElementById('pwdInput').select();
+        }
+    }
+
+    document.getElementById('pwdInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            verifyPwd();
+        }
+    });
+
+    document.getElementById('settingsOverlay').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeSettings();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeSettings();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (!remoteDrawEnabled) return;
+
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || e.target.isContentEditable) {
+            return;
+        }
+
+        if (e.shiftKey && e.key === "F5") {
+            e.preventDefault();
+            startDraw();
+        }
+    });
+
+    function updateDrawBtnState() {
+        const drawBtn = document.getElementById('drawBtn');
+
+        if (isNoRepeat) {
+            const available = studentList.filter(name => !pickedSet.has(name));
+            drawBtn.disabled = available.length === 0;
+        } else {
             drawBtn.disabled = false;
         }
     }
 
-    // 保存设置
-    function saveSettings(){
+    function updateClearBtnVisibility() {
+        const clearBtn = document.getElementById("clearBtn");
+
+        if (hideClearBtn) {
+            clearBtn.classList.add("hide");
+            return;
+        }
+
+        if (isNoRepeat) {
+            clearBtn.classList.remove("hide");
+        } else {
+            clearBtn.classList.add("hide");
+        }
+    }
+
+    function saveSettings() {
         try {
             const settingData = {
                 autoStopDelay: autoStopDelay,
                 isNoRepeat: isNoRepeat,
                 answerTotalSecond: answerTotalSecond,
-                autoStartTimer:autoStartTimer,
-                hideTimer: hideTimer
+                autoStartTimer: autoStartTimer,
+                hideTimer: hideTimer,
+                isFilterStudent: isFilterStudent,
+                hideClearBtn: hideClearBtn,
+                remoteDrawEnabled: remoteDrawEnabled
             };
+
             localStorage.setItem("randomCallSettings", JSON.stringify(settingData));
         } catch (e) {
             console.warn("保存失败", e);
         }
     }
-    // 读取本地设置
-    function loadSettings(){
+
+    function loadSettings() {
         try {
             const str = localStorage.getItem("randomCallSettings");
-            if(!str) return;
+            if (!str) return;
+
             const settingData = JSON.parse(str);
+
             autoStopDelay = settingData.autoStopDelay ?? 500;
             isNoRepeat = settingData.isNoRepeat ?? false;
             answerTotalSecond = settingData.answerTotalSecond ?? 30;
             autoStartTimer = settingData.autoStartTimer ?? false;
             hideTimer = settingData.hideTimer ?? true;
-        }catch(e){
+            isFilterStudent = settingData.isFilterStudent ?? true;
+            hideClearBtn = settingData.hideClearBtn ?? false;
+            remoteDrawEnabled = settingData.remoteDrawEnabled ?? false;
+        } catch (e) {
             console.warn("读取设置失败", e);
         }
     }
-    function getAvailableStudentList(){
-        if(isFilterStudent){
+
+    function getAvailableStudentList() {
+        if (isFilterStudent) {
             return defaultStudents.filter(name => !filterNameList.includes(name));
-        }else{
-            return [...defaultStudents];
         }
+
+        return [...defaultStudents];
     }
-    function init(){
+
+    function init() {
+        loadPwdLockState();
         loadSettings();
+
         document.getElementById("durationSlider").value = autoStopDelay / 1000;
-        document.getElementById("durationValue").textContent = (autoStopDelay /1000) + " 秒";
+        document.getElementById("durationValue").textContent = (autoStopDelay / 1000) + " 秒";
+
         document.getElementById("timerSlider").value = answerTotalSecond;
         document.getElementById("timerValue").textContent = answerTotalSecond + " 秒";
+
         document.getElementById("autoStartTimerCheck").checked = autoStartTimer;
         document.getElementById("hideTimerCheck").checked = hideTimer;
-        applyTimerVisible();
+        document.getElementById("filterStudentCheck").checked = isFilterStudent;
+        document.getElementById("hideClearBtnCheck").checked = hideClearBtn;
+        document.getElementById("remoteDrawCheck").checked = remoteDrawEnabled;
         document.getElementById("noRepeatCheck").checked = isNoRepeat;
-        if(isNoRepeat){
-            document.getElementById("clearBtn").classList.remove("hide");
-        }else{
-            document.getElementById("clearBtn").classList.add("hide");
-        }
+
+        applyTimerVisible();
+        updateClearBtnVisibility();
+
         studentList = getAvailableStudentList();
         renderList();
         resetTimer();
         updateDrawBtnState();
     }
-    function applyTimerVisible(){
+
+    function applyTimerVisible() {
         const wrap = document.getElementById("timerWrap");
-        if(hideTimer){
-            wrap.style.display="none";
-        }else{
-            wrap.style.display="block";
-        }
+        wrap.style.display = hideTimer ? "none" : "block";
     }
-    function toggleHideTimer(){
+
+    function toggleHideTimer() {
         const check = document.getElementById("hideTimerCheck");
         hideTimer = check.checked;
         saveSettings();
         applyTimerVisible();
     }
-    function renderList(){
+
+    function toggleFilterStudent() {
+        const check = document.getElementById("filterStudentCheck");
+        isFilterStudent = check.checked;
+        saveSettings();
+
+        studentList = getAvailableStudentList();
+        renderList();
+        updateDrawBtnState();
+    }
+
+    function toggleHideClearBtn() {
+        const check = document.getElementById("hideClearBtnCheck");
+        hideClearBtn = check.checked;
+        saveSettings();
+        updateClearBtnVisibility();
+    }
+
+    function toggleRemoteDraw() {
+        const check = document.getElementById("remoteDrawCheck");
+        remoteDrawEnabled = check.checked;
+        saveSettings();
+    }
+
+    function renderList() {
         const box = document.getElementById('listBox');
         box.innerHTML = '';
-        studentList.forEach((name)=>{
+
+        studentList.forEach((name) => {
             const div = document.createElement('div');
             div.className = 'student-item';
             div.textContent = name;
             box.appendChild(div);
-        })
+        });
     }
-    function toggleSettings(){
-        const panel = document.getElementById('settingsPanel');
-        panel.classList.toggle('show');
-    }
-    function updateDuration(){
+
+    function updateDuration() {
         const slider = document.getElementById('durationSlider');
         const valueEl = document.getElementById('durationValue');
         const seconds = parseFloat(slider.value);
+
         autoStopDelay = seconds * 1000;
         valueEl.textContent = seconds + ' 秒';
         saveSettings();
     }
-    function updateTimerSetting(){
+
+    function updateTimerSetting() {
         const slider = document.getElementById('timerSlider');
         const valueEl = document.getElementById('timerValue');
+
         answerTotalSecond = Number(slider.value);
         valueEl.textContent = answerTotalSecond + " 秒";
         saveSettings();
         resetTimer();
     }
-    function toggleAutoStartTimer(){
+
+    function toggleAutoStartTimer() {
         const check = document.getElementById("autoStartTimerCheck");
         autoStartTimer = check.checked;
         saveSettings();
     }
-    function toggleStudentList(){
+
+    function toggleStudentList() {
         const wrap = document.getElementById('studentListWrap');
         wrap.classList.toggle('show');
+
         const btn = document.querySelector('.btn-toggle-list');
         btn.innerText = wrap.classList.contains('show') ? '隐藏名单' : '显示名单';
     }
-    function toggleNoRepeat(){
+
+    function toggleNoRepeat() {
         const check = document.getElementById('noRepeatCheck');
-        const clearBtn = document.getElementById('clearBtn');
         isNoRepeat = check.checked;
-        if(isNoRepeat){
-            clearBtn.classList.remove("hide");
-        }else{
-            clearBtn.classList.add("hide");
-        }
         saveSettings();
+        updateClearBtnVisibility();
         updateDrawBtnState();
     }
-    function clearHistory(){
+
+    function clearHistory() {
         pickedSet.clear();
         showModal("已清除抽取历史记录，所有学生均可再次被抽取");
-        updateDrawBtnState(); //清除记录恢复按钮可用
+        updateDrawBtnState();
     }
 
-    // --------计时相关函数--------
-    function updateTimerDisplay(){
+    function updateTimerDisplay() {
         const disp = document.getElementById("timerDisplay");
         const min = Math.floor(answerLeftSecond / 60);
         const sec = answerLeftSecond % 60;
-        disp.innerText = String(min).padStart(2,'0') + ":" + String(sec).padStart(2,'0');
-        if(answerLeftSecond <=10){
-            disp.classList.add("warn");
-        }else{
-            disp.classList.remove("warn");
-        }
+
+        disp.innerText = String(min).padStart(2, '0') + ":" + String(sec).padStart(2, '0');
+        disp.classList.toggle("warn", answerLeftSecond <= 10);
     }
 
-    function updateMainTimerBtn(){
+    function updateMainTimerBtn() {
         const btn = document.getElementById("timerMainBtn");
-        if(timerRunning){
-            btn.innerText = "暂停";
-        }else{
-            btn.innerText = "继续计时";
-        }
+        btn.innerText = timerRunning ? "暂停" : "继续计时";
     }
 
-    //合并开始/暂停按钮
-    function toggleTimer(){
-        if(timerRunning){
+    function toggleTimer() {
+        if (timerRunning) {
             pauseTimer();
-        }else{
-            if(answerLeftSecond <=0) answerLeftSecond = answerTotalSecond;
+        } else {
+            if (answerLeftSecond <= 0) answerLeftSecond = answerTotalSecond;
             startTimerInner();
         }
     }
 
-    function startTimerInner(){
-        if(timerRunning) return;
+    function startTimerInner() {
+        if (timerRunning) return;
+
         timerRunning = true;
         updateMainTimerBtn();
-        timerInterval = setInterval(()=>{
-            answerLeftSecond -=1;
+
+        timerInterval = setInterval(() => {
+            answerLeftSecond -= 1;
             updateTimerDisplay();
-            if(answerLeftSecond <=0){
+
+            if (answerLeftSecond <= 0) {
                 clearInterval(timerInterval);
                 timerRunning = false;
                 updateMainTimerBtn();
                 showModal("计时已完成");
             }
-        },1000);
+        }, 1000);
     }
 
-    function pauseTimer(){
+    function pauseTimer() {
         timerRunning = false;
         clearInterval(timerInterval);
         updateMainTimerBtn();
     }
 
-    function resetTimer(){
+    function resetTimer() {
         pauseTimer();
         answerLeftSecond = answerTotalSecond;
         updateTimerDisplay();
         updateMainTimerBtn();
     }
 
-    function stopDraw(){
+    function stopDraw() {
         clearInterval(rollingTimer);
         clearTimeout(autoStopTimer);
         isRolling = false;
+
         const btn = document.getElementById('drawBtn');
         const resultDom = document.getElementById('resultBox');
+
         btn.disabled = false;
         btn.innerText = "抽取学生";
         resultDom.classList.remove("rolling");
+
         let res;
-        if(isNoRepeat){
-            let available = studentList.filter(name => !pickedSet.has(name));
-            if(available.length === 0){
+
+        if (isNoRepeat) {
+            const available = studentList.filter(name => !pickedSet.has(name));
+
+            if (available.length === 0) {
                 showModal("所有学生均已抽取完毕，请清除记录后重新开始");
                 updateDrawBtnState();
                 return;
             }
+
             const finalIdx = Math.floor(Math.random() * available.length);
             res = available[finalIdx];
             pickedSet.add(res);
-        }else{
+        } else {
             const finalIdx = Math.floor(Math.random() * studentList.length);
             res = studentList[finalIdx];
         }
+
         resultDom.textContent = res;
         resultDom.classList.add("finish");
-        setTimeout(()=>{
+
+        setTimeout(() => {
             resultDom.classList.remove("finish");
         }, 800);
 
         resetTimer();
-        // 只有计时器不隐藏的时候，才执行自动计时
-        if(autoStartTimer && !hideTimer){
+
+        if (autoStartTimer && !hideTimer) {
             startTimerInner();
         }
-        updateDrawBtnState(); //抽选完成更新按钮状态
+
+        updateDrawBtnState();
     }
 
-    function startDraw(){
-        if(studentList.length === 0){
+    function startDraw() {
+        if (studentList.length === 0) {
             showModal("名单为空");
             return;
         }
+
         const btn = document.getElementById('drawBtn');
         const resultDom = document.getElementById('resultBox');
-        if(!isRolling){
+
+        if (!isRolling) {
             isRolling = true;
             btn.disabled = true;
             btn.innerText = "抽取中…";
             resultDom.classList.add("rolling");
-            rollingTimer = setInterval(()=>{
+
+            rollingTimer = setInterval(() => {
                 const randomIdx = Math.floor(Math.random() * studentList.length);
                 resultDom.textContent = studentList[randomIdx];
             }, 80);
-            autoStopTimer = setTimeout(()=>{
+
+            autoStopTimer = setTimeout(() => {
                 stopDraw();
             }, autoStopDelay);
         }
