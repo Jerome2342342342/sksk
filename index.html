@@ -166,6 +166,25 @@
             flex-shrink: 0;
         }
 
+        .remote-status {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #16a34a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .remote-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+        }
+
         .duration-slider {
             width: 100%;
             margin: 10px 0;
@@ -627,6 +646,10 @@
         <div class="setting-row">
             <input type="checkbox" id="remoteDrawCheck" onchange="toggleRemoteDraw()">
             <label for="remoteDrawCheck">翻页笔远程点名</label>
+            <span class="remote-status">
+                <span class="remote-dot"></span>
+                <span class="remote-text">已连接</span>
+            </span>
         </div>
     </div>
 </div>
